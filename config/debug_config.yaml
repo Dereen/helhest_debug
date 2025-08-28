@@ -1,0 +1,50 @@
+# Helhest Debug Package Configuration
+
+# Data collection settings
+collection:
+  default_duration: 30  # seconds
+  rosbag_topics: 'all'  # 'all' or list of specific topics
+  max_bag_size_gb: 5.0
+  
+# Analysis settings
+analysis:
+  frequency_tolerance_percent: 10.0  # Topic frequencies within 10% are considered matching
+  transform_tolerance_m: 0.01       # TF transforms within 1cm are considered matching
+  
+# Critical topics that must be present
+critical_topics:
+  - '/tf'
+  - '/tf_static'
+  - '/imu/data'
+  - '/cmd_vel'
+  - '/odom'
+  
+# Critical TF frames that must be present
+critical_frames:
+  - 'base_link'
+  - 'odom'
+  - 'map'
+  - 'imu_link'
+  
+# Sensor topic patterns to monitor
+sensor_patterns:
+  cameras:
+    - 'image'
+    - 'camera'
+  lidar:
+    - 'scan'
+    - 'points'
+  navigation:
+    - 'odom'
+    - 'cmd_vel'
+    - 'path'
+  gps:
+    - 'gps'
+    - 'fix'
+    - 'navsatfix'
+    
+# Report settings
+reporting:
+  generate_html: true
+  include_rosbag_analysis: true
+  max_issues_per_category: 20
